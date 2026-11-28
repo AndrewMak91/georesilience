@@ -11,6 +11,11 @@ Variables panel showed `argv` as a hex number like `0x7fffffffdb18`. That number
 is a memory address. `argv` points to an array of pointers, and each of those
 points to a piece of text (one command-line argument).
 
+## Diagram explanation
+- argv is the address of the array. *argv follows that address and gives you the first entry, argv[0], which is itself an address pointing to the first string. **argv follows that second address and gives you the first character of the text, '/'.
+- argv[1] points to "--version". This is the entry your arg variable (the string_view) was created from, which is why its _M_str address matches the one in the argv[1] box.
+- The last entry, argv[2], is a null pointer. By C++ convention, argv[argc] is always null, marking the end of the list. With argc = 2, the valid entries are argv[0] and argv[1].
+
 ## Diagram
 
 ```mermaid
