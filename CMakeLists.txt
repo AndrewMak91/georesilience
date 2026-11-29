@@ -24,7 +24,8 @@ configure_file(
 
 # Core library: everything except main(). Tests link against this.
 add_library(georesilience_core
-  src/io/gdal_env.cpp)
+  src/io/gdal_env.cpp
+  src/io/vector_info.cpp)
 target_include_directories(georesilience_core
   PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
