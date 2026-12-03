@@ -4,9 +4,12 @@
 
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <string_view>
 
+#include "georesilience/io/file_kind.hpp"
 #include "georesilience/io/gdal_env.hpp"
+#include "georesilience/io/raster_info.hpp"
 #include "georesilience/io/vector_info.hpp"
 #include "georesilience/version.hpp"
 
@@ -44,22 +47,56 @@ int main(int argc, char* argv[]) {
 
     try {
       const std::string path{argv[2]};
-      const auto info = georesilience::io::read_vector_info(path);
-      std::cout << "Driver: " << info.driver << '\n' << "Layers: " << info.layers.size() << '\n';
+      const auto kind = georesilience::io::detect_file_kind(path);
 
-      /*Initalize the counter before the loop*/
-      int i = 0;
-      for (const auto& layer : info.layers) {
-        std::cout << "Layer " << i << ": " << layer.name << '\n'
-                  << "    Features: " << layer.feature_count << '\n'
-                  << "    Geometry: " << layer.geometry_type << '\n';
-        if (!layer.crs.empty()) {
-          std::cout << "    CRS: " << layer.crs << '\n';
-        } else {
-          std::cout << "    CRS is not defined.\n";
+      if (kind == georesilience::io::FileKind::Raster) {
+        const auto info = georesilience::io::read_raster_info(path);
+        std::cout << "Size: " << info.width << " x " << info.height << '\n'
+                  << "Bands: " << info.band_count << '\n'
+                  << "Data type: " << info.data_type << '\n';
+        if (info.has_nodata) {
+          std::cout << "NoData: " << info.nodata_value << '\n';
         }
-        ++i;
+        if (!info.crs.empty()) {
+          std::cout << "CRS: " << info.crs << '\n';
+        } else {
+          std::cout << "CRS is not defined." << '\n';
+        }
+        if (info.has_geotransform) {
+          std::cout << "Geotransform: ";
+          for (int g = 0; g <= 5; ++g) {
+            std::cout << info.geotransform[g];
+            if (g < 5) {
+              std::cout << ", ";
+            }
+          }
+          std::cout << '\n';
+        } else {
+          std::cout << "No geotransform" << '\n';
+        }
+
+      } else if (kind == georesilience::io::FileKind::Vector) {
+        const auto info = georesilience::io::read_vector_info(path);
+        std::cout << "Driver: " << info.driver << '\n' << "Layers: " << info.layers.size() << '\n';
+
+        /*Initalize the counter before the loop*/
+        int i = 0;
+        for (const auto& layer : info.layers) {
+          std::cout << "Layer " << i << ": " << layer.name << '\n'
+                    << "    Features: " << layer.feature_count << '\n'
+                    << "    Geometry: " << layer.geometry_type << '\n';
+          if (!layer.crs.empty()) {
+            std::cout << "    CRS: " << layer.crs << '\n';
+          } else {
+            std::cout << "    CRS is not defined.\n";
+          }
+          ++i;
+        }
+      } else {
+        std::cerr << "No file type detected" << '\n';
+        return 1;
       }
+
     } catch (const std::runtime_error& e) {
       std::cerr << e.what() << '\n';
       return 1;
