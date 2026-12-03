@@ -54,7 +54,7 @@ _Mode: Pair: Claude explains each GDAL call, you type it. Setup first: editor + 
 - [x] Debugger setup: launch configuration for `georesilience`; set a breakpoint in `main.cpp` and step through `--version`
 - [x] `georesilience info <path>` opens a vector file: layer count, feature count, geometry type, CRS
 - [x] Same command on a GeoTIFF: size, band count, data type, nodata, CRS, geotransform
-- [ ] Missing file / unsupported file → clear error and non-zero exit code
+- [x] Missing file / unsupported file → clear error and non-zero exit code
 - [ ] Unit tests using tiny fixtures in `tests/data/`
 
 **Week 4 — Refactor & M1 review** (3.5 h)

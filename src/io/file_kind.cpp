@@ -2,11 +2,16 @@
 
 #include <gdal_priv.h>
 
+#include <filesystem>
 #include <stdexcept>
 
 namespace georesilience::io {
 
 FileKind detect_file_kind(const std::string& path) {
+  if (!std::filesystem::exists(path)) {
+    throw std::runtime_error("File path is missing: " + path);
+  }
+
   GDALDatasetUniquePtr dataset(
       GDALDataset::Open(path.c_str(), GDAL_OF_RASTER | GDAL_OF_VECTOR | GDAL_OF_READONLY));
 
