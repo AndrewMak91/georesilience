@@ -1,0 +1,9 @@
+{
+    "type": "FeatureCollection",
+    "name": "tiny_points",
+    "features": [
+        {"type": "Feature", "properties": {"id": 1, "name": "A"},"geometry": {"type": "Point", "coordinates": [-118.25, 34.05]}},
+        {"type": "Feature", "properties": {"id": 2, "name": "B"},"geometry": {"type": "Point", "coordinates": [-118.30, 34.10]}},
+        {"type": "Feature", "properties": {"id": 3, "name": "C"},"geometry": {"type": "Point", "coordinates": [-118.20, 34.00]}}
+    ]
+}
