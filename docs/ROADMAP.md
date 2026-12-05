@@ -55,7 +55,7 @@ _Mode: Pair: Claude explains each GDAL call, you type it. Setup first: editor + 
 - [x] `georesilience info <path>` opens a vector file: layer count, feature count, geometry type, CRS
 - [x] Same command on a GeoTIFF: size, band count, data type, nodata, CRS, geotransform
 - [x] Missing file / unsupported file → clear error and non-zero exit code
-- [ ] Unit tests using tiny fixtures in `tests/data/`
+- [x] Unit tests using tiny fixtures in `tests/data/`
 
 **Week 4 — Refactor & M1 review** (3.5 h)
 _Mode: Pair: you lead the refactor; Claude reviews._
