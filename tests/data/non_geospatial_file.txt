@@ -1,0 +1,3 @@
+"This is a text file used to test
+a non-geospatial file type in the test_file_kind
+C++ file."
