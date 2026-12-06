@@ -72,6 +72,7 @@ _Mode: Pair for downloads/STAC; **You write** `make_h3_grid.py`._
 - [ ] Pull ACS 5-year poverty (C17002) and no-vehicle households (B25044) at **block group**; first confirm both are published at block group with 2020-based codes, else use tracts (ADR 0003)
 - [ ] Pull 2020 Census DHC block counts (population, age 65+, 65+ living alone) and TIGER/Line 2020 blocks
 - [ ] Scout finer heat and canopy rasters (candidates in `docs/data_sources.md`)
+- [ ] Scout Living Atlas
 - [ ] Get heat layer (Landsat Collection 2 surface temperature) via a **STAC search** (`pystac-client`, e.g. Microsoft Planetary Computer or Earth Search) instead of manual downloads; read the Cloud-Optimized GeoTIFFs with windowed reads (GDAL `/vsicurl/`) clipped to the study area
 - [ ] Get canopy (NLCD tree canopy) and impervious surface layers clipped to the study area (impervious is used in M5)
 - [ ] Record source, date, units, license, and known limitations for each
