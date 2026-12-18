@@ -28,14 +28,18 @@ H = normalized heat exposure, V = normalized population vulnerability, G = norma
 
 ## Build (Ubuntu / WSL2)
 
+
 ```bash
-cd /mnt/c/georesilience        # or wherever you cloned it
+git clone https://github.com/AndrewMak91/georesilience.git
+cd georesilience
 sudo apt install build-essential cmake ninja-build git libgdal-dev gdal-bin
 cmake --preset dev
 cmake --build --preset dev
 ctest --preset dev
 ./build/dev/georesilience --version
 ```
+
+GoogleTest is automatically downloaded if not present. Internet connection required for GoogleTest to be downloaded.
 
 Full environment instructions, including Windows notes: [docs/dev_setup.md](docs/dev_setup.md).
 Verify your machine with `scripts/check_env.sh` (WSL/Linux) or `scripts/check_env.ps1` (Windows).
