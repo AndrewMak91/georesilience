@@ -4,7 +4,7 @@ Reviewed at weeks 1, 4, 8, 13, 17, 23, 28, 32. Status: Open / Watching / Closed.
 
 | # | Risk | L | I | Mitigation | Status |
 |---|---|---|---|---|---|
-| R1 | GDAL installation or linking problems | M | H | WSL2 + apt `libgdal-dev`; CI on Ubuntu; `check_env` script | Watching |
+| R1 | GDAL installation or linking problems | M | H | WSL2 + apt `libgdal-dev`; CI on Ubuntu; `check_env` script; fresh clone passed 30/30 tests in Week 4; apt step untested from a clean system until Week 30 | Watching |
 | R2 | Public datasets hard to combine | H | H | One county; 2020-based geography with `GEOID20` (blocks) and 12-digit `GEOID` (block groups) joins; LA County tract and block-group codes verified identical in TIGER 2020/2024/2026 (ADR 0003, DS-01/02) | Open |
 | R3 | Data processing takes too long | M | H | Clip to study area; synthetic fixtures for tests | Open |
 | R4 | Spatial results incorrect | M | H | Projected CRS for area/distance; QGIS reference checks | Open |
@@ -15,7 +15,7 @@ Reviewed at weeks 1, 4, 8, 13, 17, 23, 28, 32. Status: Open / Watching / Closed.
 | R9 | Benchmark not meaningful | L | M | Documented dataset + machine | Open |
 | R10 | Licensing/attribution incomplete | L–M | H | Data source register filled at ingestion; licenses and citations recorded for DS-01/02/03/09/10 (Week 1) | Open |
 | R11 | Docs rushed at the end | M | H | Each week closes with a docs update | Open |
-| R12 | **Raster handling missing from original scope** | H | H | Raster read in Week 3, zonal stats Week 10 | Open |
+| R12 | **Raster handling missing from original scope** | H | H | Done: raster metadata reading (Week 3). Remaining: zonal statistics (Week 10) | Open |
 | R13 | **Unexpected costs** (API, hosting, Claude Code billing an API key) | M | M | `docs/hosting.md`; env check warns on `ANTHROPIC_API_KEY` | Watching |
 | R14 | **Secrets leaked to public repo** | L | H | `.env` ignored; push protection; Week 32 secret scan | Open |
 | R15 | **Anaconda GDAL/PROJ conflicts with system GDAL** | M | M | Build in WSL with conda deactivated | Watching |
@@ -31,6 +31,8 @@ Reviewed at weeks 1, 4, 8, 13, 17, 23, 28, 32. Status: Open / Watching / Closed.
 | R25 | **Census Data API now requires a key** (brings key handling into the repo) | M | M | Use the bulk summary files (no key); download the raw files in Week 5 and keep them in `data/raw/` with their URLs recorded; if bulk files are retired, fall back to the API with the key in `.env` only, never committed (R14) | Watching |
 | R26 | **Landsat Collection 3 released mid-project** (Collection 2 superseded under the newest-vintage rule) | L–M | M | Record scene IDs and collection in DS-03; decide in Week 5, with better information, how to handle a Collection 3 release | Open |
 | R27 | **Too few LST pixels per small block** for population-weighted heat (30 m pixels resampled from 100 m thermal; many urban blocks are small) | H | M | Documented in `data_sources.md` ("Heat resolution vs block size"); define the per-block LST method in Week 9 methodology; flag blocks with no valid pixel (missing, not 0); test with the Week 10 synthetic raster | Open |
+| R28 | **Dependency lists drift apart** (README, `dev_setup.md`, CI), breaking CI or blocking new users | L | H | One shared `apt-packages.txt` used by all three; CI installs from it on every push | Watching |
+| R29 | **GoogleTest download fails or is untested** (needs internet when the package is missing; CI uses `libgtest-dev` instead) | L | M | `libgtest-dev` is in `apt-packages.txt`; download pinned to v1.15.2 as a fallback, verified by hand in Week 4 | Watching |
 
 ## Review log
 
@@ -52,3 +54,15 @@ Reviewed at weeks 1, 4, 8, 13, 17, 23, 28, 32. Status: Open / Watching / Closed.
   `data_sources.md`; method set in Week 9.
 - **Open questions:** R16 fallback trigger ("dominate") has no threshold yet.
 - Next review: Week 4.
+
+### Week 4 — 2026-12-18
+
+- **Watching** (mitigation in place): R1 (fresh clone built and passed 30/30 tests; apt step not
+  yet tested from a clean system, planned for Week 30).
+- **Updated:** R1 mitigation records the fresh-clone result; R12 now separates what is done (raster
+  metadata reading, Week 3) from what remains (zonal statistics, Week 10).
+- **New** from the fresh-clone test: R28 dependency lists drifting apart, R29 GoogleTest download.
+- **Decided:** R28: one shared `apt-packages.txt` used by the README, `dev_setup.md` and CI,
+  instead of separate lists.
+- **Noted, not a risk:** the GoogleTest download prints a harmless CMake policy warning (CMP0135).
+- Next review: Week 8.

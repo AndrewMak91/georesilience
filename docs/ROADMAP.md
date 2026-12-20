@@ -60,8 +60,8 @@ _Mode: Pair: Claude explains each GDAL call, you type it. Setup first: editor + 
 **Week 4 — Refactor & M1 review** (3.5 h)
 _Mode: Pair: you lead the refactor; Claude reviews._
 - [x] Split I/O (`src/io`) from CLI reporting (`src/cli`)
-- [ ] Fresh clone → build → test following only the README
-- [ ] Update risk register (build/dependency risks)
+- [x] Fresh clone → build → test following only the README
+- [x] Update risk register (build/dependency risks)
 - [ ] Tag `v0.1.0` and write `docs/reviews/M1.md`
 
 ## M2 — Spatial data engineering pipeline (Weeks 5–8)

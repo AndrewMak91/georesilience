@@ -30,9 +30,10 @@ VS Code extensions: **WSL**, **C/C++** (or clangd), **CMake Tools**, **Python**,
 ## 2. Inside Ubuntu (WSL)
 
 ```bash
+cd /mnt/c/georesilience    # the repo folder; clone it first if it isn't there.
 sudo apt update
-sudo apt install -y build-essential cmake ninja-build git gdb \
-  libgdal-dev gdal-bin libgtest-dev nlohmann-json3-dev clang-format python3-venv
+sudo apt install -y $(cat apt-packages.txt)
+sudo apt install -y gdb clang-format python3-venv   # optional dev tools
 # Claude Code (native installer)
 curl -fsSL https://claude.ai/install.sh | bash
 # GitHub CLI
