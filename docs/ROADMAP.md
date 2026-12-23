@@ -221,7 +221,7 @@ _Mode: **You write**._
 **Week 24 — Results contract & layout** (3.5 h)
 _Mode: Pair._
 - [ ] `docs/results_contract.md`: exact exported fields the dashboard may read
-- [ ] Wireframe: map, ranked table, scenario selector, hex detail, validation and ML findings panel
+- [ ] Wireframe: map, ranked table, scenario selector, hex detail, validation and ML findings panel (start from the v0 sketch in `docs/design/`)
 - [ ] Decide host (see `docs/hosting.md`): Streamlit Community Cloud or GitHub Pages
 
 **Week 25 — Map, ranks, charts** (3.5 h)
