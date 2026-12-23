@@ -4,7 +4,7 @@ A C++20 geospatial screening tool that combines public heat, vegetation, and dem
 rank geographic units (e.g. census tracts) for further investigation of urban heat mitigation,
 tree planting, and cooling infrastructure.
 
-> **Status:** Kickoff (M0). 32-week plan: C++ engine → Python/SQL/ML data science extension → dashboard → release. See [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status:** Development Foundation (M1). 32-week plan: C++ engine → Python/SQL/ML data science extension → dashboard → release. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 > **What this is not:** GeoResilience is a transparent *screening index*. It does not predict
 > heat-related illness and does not make funding or policy decisions.
@@ -28,14 +28,22 @@ H = normalized heat exposure, V = normalized population vulnerability, G = norma
 
 ## Build (Ubuntu / WSL2)
 
+The apt-packages.txt file lists everything needed to build.
+
+git must be installed prior to cloning the georesilience repository.
+
 ```bash
-cd /mnt/c/georesilience        # or wherever you cloned it
-sudo apt install build-essential cmake ninja-build git libgdal-dev gdal-bin
+git clone https://github.com/AndrewMak91/georesilience.git
+cd georesilience
+sudo apt update
+sudo apt install -y $(cat apt-packages.txt)
 cmake --preset dev
 cmake --build --preset dev
 ctest --preset dev
 ./build/dev/georesilience --version
 ```
+
+GoogleTest is automatically downloaded if not present. Internet connection required for GoogleTest to be downloaded.
 
 Full environment instructions, including Windows notes: [docs/dev_setup.md](docs/dev_setup.md).
 Verify your machine with `scripts/check_env.sh` (WSL/Linux) or `scripts/check_env.ps1` (Windows).

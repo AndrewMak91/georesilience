@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 project(GeoResilience
-  VERSION 0.0.1
+  VERSION 0.1.0
   DESCRIPTION "Geospatial environmental screening engine"
   LANGUAGES CXX)
 
@@ -22,7 +22,7 @@ configure_file(
   ${CMAKE_CURRENT_BINARY_DIR}/generated/georesilience/version.hpp
   @ONLY)
 
-# Core library: everything except main(). Tests link against this.
+#  Core library (io layer): opens datasets and reads metadata. No CLI code.
 add_library(georesilience_core
   src/io/gdal_env.cpp
   src/io/vector_info.cpp
@@ -34,14 +34,26 @@ target_include_directories(georesilience_core
     ${CMAKE_CURRENT_BINARY_DIR}/generated)
 target_link_libraries(georesilience_core PUBLIC GDAL::GDAL)
 
-if(MSVC)
-  target_compile_options(georesilience_core PRIVATE /W4 /permissive-)
-else()
-  target_compile_options(georesilience_core PRIVATE -Wall -Wextra -Wpedantic)
-endif()
+add_library(georesilience_cli
+  src/cli/report.cpp)
+target_link_libraries(georesilience_cli PUBLIC georesilience_core)
+
+function(set_project_warnings target)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /W4 /permissive-)
+  else()
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+endfunction()
+
+set_project_warnings(georesilience_core)
+set_project_warnings(georesilience_cli)
 
 add_executable(georesilience src/cli/main.cpp)
-target_link_libraries(georesilience PRIVATE georesilience_core)
+set_project_warnings(georesilience)
+target_link_libraries(georesilience PRIVATE
+  georesilience_core
+  georesilience_cli)
 
 if(GEORES_BUILD_TESTS)
   enable_testing()

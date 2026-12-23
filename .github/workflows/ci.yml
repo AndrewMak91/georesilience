@@ -17,8 +17,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build g++ libgdal-dev libgtest-dev nlohmann-json3-dev
+          sudo apt-get install -y --no-install-recommends $(cat apt-packages.txt)
 
       - name: Configure
         run: cmake --preset dev
