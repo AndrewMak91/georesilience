@@ -40,8 +40,12 @@ Current phase and tasks: @docs/ROADMAP.md. Architecture: @docs/architecture.md.
   looks wrong, stop and tell me.
 - Stay inside the current milestone in ROADMAP.md. If something belongs to a later milestone, note
   it in the issue instead of building it.
-- After finishing a task, update the matching checklist item in `docs/ROADMAP.md` and any doc whose
-  behaviour changed.
+- Stay inside the current task. If something belongs to a later task or milestone, or is an improvement nobody asked for, propose it as a backlog item and do not build it. I can review the proposal and make the decision on whether we add it to the current week or place it in a backlog. 
+- If there is a critical update suggestion or the case of a suggested best practice item in the backlog. Provide the item information to me, the case for the update, why it is important and a best practice. Let me review the item to determine if it should be addressed. If it is not critical then it can be delayed and scheduled for a newer version of the application after this project is complete.
+- If the backlog contains a growing list of items, we can address the backlog briefly and cherry pick any items that would greatly improve the application, project, or is clearly a "best practices" suggestion which should be addressed.
+- Do not tick checkboxes in 'docs/ROADMAP.md'. I tick them myself. Tell me when a task is ready to tick.
+- Do not stage, commit, push, tag or open PRs. I do those myself.
+- Scope: only edit files the current task names. If a change would touch any other files (README, CI, CMake, version numbers, docs), stop, list the files and the reason, and wait for my explicit OK. Small or obvious changes are included in this rule.
 
 ## Learning mode (check the week's _Mode_ line in ROADMAP.md)
 
@@ -55,6 +59,7 @@ Current phase and tasks: @docs/ROADMAP.md. Architecture: @docs/architecture.md.
 - Setup steps (installs, editor, debugger): give one step at a time, explain what it does, and let
   me type the commands myself.
 - If a week has no _Mode_ line, ask me which mode to use.
+- Even in "Claude writes" weeks, the scope rule above still applies.
 
 ## Code rules
 
