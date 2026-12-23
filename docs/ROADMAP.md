@@ -62,7 +62,7 @@ _Mode: Pair: you lead the refactor; Claude reviews._
 - [x] Split I/O (`src/io`) from CLI reporting (`src/cli`)
 - [x] Fresh clone → build → test following only the README
 - [x] Update risk register (build/dependency risks)
-- [ ] Tag `v0.1.0` and write `docs/reviews/M1.md`
+- [x] Tag `v0.1.0` and write `docs/reviews/M1.md`
 
 ## M2 — Spatial data engineering pipeline (Weeks 5–8)
 
@@ -255,6 +255,7 @@ _Mode: Pair._
 _Mode: Pair._
 - [ ] Coverage of validation, normalization, scoring, invalid weights, missing inputs
 - [ ] End-to-end test on sample data in CI
+- [ ] Exit codes are not tested automatically (tests cover detect_file_kind throwing, but none runs the executable). Scheduled for Week 29 test hardening.
 
 **Week 30 — Benchmark & clean build** (3.5 h)
 _Mode: Pair._
@@ -280,10 +281,11 @@ _Mode: Pair._
 
 ## Backlog: v1.1 (minor update after v1.0.0, not a new version)
 
-- Unit toggle: run and view results by census tract **or** H3 (config + dashboard)
-- Finer population allocation within blocks (building footprints / impervious surface); v1 allocates by Census 2020 block (ADR 0003)
-- Optional Esri GeoEnrichment demographics: local only, off by default; investigate cost (credits), license (redistribution), and API-key handling first
-- Bangkok extension with global datasets (later, post-v1)
+- Unit toggle: run and view results by census tract **or** H3 (config + dashboard).
+- Finer population allocation within blocks (building footprints / impervious surface); v1 allocates by Census 2020 block (ADR 0003).
+- Optional Esri GeoEnrichment demographics: local only, off by default; investigate cost (credits), license (redistribution), and API-key handling first.
+- Bangkok extension with global datasets (later, post-v1).
+- W3 debugger setup: remove the leftover placeholder config ("enter program name…") from .vscode/launch.json; keep the georesilience --version entry. Small and safe.
 
 Anything new that comes up mid-project goes here first, not into the current milestone.
 
