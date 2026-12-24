@@ -68,8 +68,8 @@ _Mode: Pair: you lead the refactor; Claude reviews._
 
 **Week 5 — Data acquisition** (3.5 h)
 _Mode: Pair for downloads/STAC; **You write** `make_h3_grid.py`._
-- [ ] Download tract boundaries (TIGER/Line) for the study area
-- [ ] Pull ACS 5-year poverty (C17002) and no-vehicle households (B25044) at **block group**; first confirm both are published at block group with 2020-based codes, else use tracts (ADR 0003)
+- [x] Download tract boundaries (TIGER/Line) for the study area
+- [x] Pull ACS 5-year poverty (C17002) and no-vehicle households (B25044) at **block group**; first confirm both are published at block group with 2020-based codes, else use tracts (ADR 0003)
 - [ ] Pull 2020 Census DHC block counts (population, age 65+, 65+ living alone) and TIGER/Line 2020 blocks
 - [ ] Scout finer heat and canopy rasters (candidates in `docs/data_sources.md`)
 - [ ] Scout Living Atlas
