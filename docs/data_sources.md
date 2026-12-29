@@ -49,13 +49,22 @@ measurements.
 - The per-block method (e.g. pixel-center vs area-fraction weighting) is decided in the Week 9
   methodology and tested in Week 10. Until then, this is a known limitation, not a design choice.
 
-## Candidates to scout in Week 5 (not registered for use yet)
+## Candidates scouted in Week 5 (not registered for use yet)
 
-Landsat thermal is captured at 100 m and delivered resampled to 30 m. Look for finer data, then add a
-row above before using any of these:
+Scouted 2026-12-28 from documentation and catalogue metadata; no downloads. Add row above before using these. Landsat (DS-03) stays the v1 heat source.
 
-- Heat: ECOSTRESS land surface temperature (~70 m); airborne heat-mapping campaigns over LA, if any
-- Canopy: 1 m tree canopy datasets covering LA County; NAIP imagery (~0.6 m) for NDVI
+| Candidate | Decision | Why |
+|---|---|---|
+| [CAL FIRE / USFS urban tree canopy](https://www.arcgis.com/home/item.html?id=52e96118f7f74d378beea84541ee1922), 2022, 0.6 m | Use in v1 | CC0 (stated in the USFS viewer). 2020 urban areas only: 99.1% of LA County residents, 34% of land. Outside those urban areas, canopy is missing, never 0; NLCD (DS-04) is the full-county fallback. File format and accuracy unverified |
+| [ECOSTRESS LST](https://doi.org/10.5067/ECOSTRESS/ECO_L2T_LSTE.003), 70 m (native ~38 x 69 m) | Backlog | Captured at any hour of day, so scenes are hard to average; needs Earthdata Login and geolocation screening |
+| [MASTER airborne LST](https://doi.org/10.3334/ORNLDAAC/2489), ~5-50 m | Backlog | Up to ~99% of blocks in one day, but in strips flown over 4-6 hours; needs gridding |
+| [LA County tree canopy 2023](https://www.arcgis.com/home/item.html?id=3a8958e5c4604534b509d4e371cbf548), 1 m | Backlog | Urban/suburban only; reuse terms and bulk download unverified |
+| [Meta/WRI canopy height v2](https://registry.opendata.aws/dataforgood-fb-forestsv2/), ~1 m | Backlog | CC BY 4.0; needs a tree-height cutoff; mixed image dates |
+| [NAIP imagery](https://registry.opendata.aws/naip/), 0.6 m, 2022 and 2024 | Backlog | Public domain, full county; NDVI also counts grass, and the CAL FIRE layer already derives from this dataset |
+| [GHCN-Daily stations](https://www.ncei.noaa.gov/pub/data/ghcn/daily/) | Backlog | Air temperature, ~30 stations in the county bounding box; scene context, not LST verification | 
+| HyTES airborne LST | Drop | ~20% of blocks on its best day |
+| EPA EnviroAtlas land cover, 1 m | Drop | 2014-2016 sources; 61.1% strict accuracy |
+| GSOD stations | Drop | No 2026 data; LAX file ends 2025-08-27 |
 
 ## Rules
 
