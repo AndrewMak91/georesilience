@@ -66,6 +66,18 @@ Scouted 2026-12-28 from documentation and catalogue metadata; no downloads. Add 
 | EPA EnviroAtlas land cover, 1 m | Drop | 2014-2016 sources; 61.1% strict accuracy |
 | GSOD stations | Drop | No 2026 data; LAX file ends 2025-08-27 |
 
+## Living Atlas / ArcGIS Online candidates
+
+Scouted 2026-12-28 to 2026-12-30 from item pages, service metadata and small server-side queries; no downloads. None is used in v1. Add a row above before using any of these. Esri's Landsat Level-2, Esri's NLCD canopy and CDC SVI items were skipped as copies of DS-03, DS-04 and DS-05.
+
+| Candidate | Decision | Why |
+|---|---|---|
+| [NOAA C-CAP canopy](https://www.arcgis.com/home/item.html?id=cf585c300b06462ebfbfbd555be36abe), 2021, 1 m | Backlog | Probably full county; separates trees from shrubs. Terms bar machine learning use for five years from creation without Ecopia Tech Corporation's written consent; ask for consent before any M5 use. Rights to publish derived values and California creation date unverified; NOAA did no accuracy assessment |
+| [NOAA / CAPA Heat Watch air temperature](https://www.arcgis.com/home/item.html?id=a65b70804bf64db5ae18cbbbd5eee2b1), 2019-09-15, 30 m | Backlog (DS-07 candidate) | CC0. Footprints hold at most ~54% of residents, so not usable for H. Modelled from car readings and Sentinel-2, so not fully independent of canopy. The [original OSF release](https://osf.io/tdsy7/) has no license set |
+| [Census CRE for Heat](https://www.census.gov/data/experimental-data-products/cre-heat.html), 2022, tract | Backlog | Free to use with credit to the U.S. Census Bureau. Possible comparison for V; experimental, noisy at tract level, and components cannot be separated |
+| [Trust for Public Land heat anomalies](https://www.arcgis.com/home/item.html?id=5ba6737217704d279356d0feca290bf2), 2025, 30 m | Drop | Derived from Landsat like DS-03, but relative to each city's own mean, so not comparable countywide; cities only |
+| [FEMA Community Resilience Challenges Index](https://www.arcgis.com/home/item.html?id=4e43295b0f1f404aac2c0c1115d44293), tract | Drop | General disaster index of 22 indicators; coarser than DS-02/DS-09 and overlaps them; no margins of error |
+
 ## Rules
 
 - Raw downloads go in `data/raw/` (git-ignored). Clipped samples go in `data/sample/`.
