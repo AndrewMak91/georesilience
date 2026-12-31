@@ -1,7 +1,7 @@
 # CLAUDE.md — GeoResilience
 
 C++20 geospatial screening engine (GDAL/OGR) + Python analysis, PostGIS, ML, and dashboard. Hobby/portfolio project, 3–4 h/week.
-Current phase and tasks: @docs/ROADMAP.md. Architecture: @docs/architecture.md.
+Current phase and tasks: see docs/ROADMAP.md (read only the current week's section; /week-start does this). For scope questions, also check the Backlog and Flex rules sections of docs/ROADMAP.md. Architecture: @docs/architecture.md.
 
 ## Commands (run in WSL Ubuntu)
 
