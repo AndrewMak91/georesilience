@@ -15,6 +15,7 @@
 | CLI parsing | Hand-written until it hurts; then CLI11 | Minimize dependencies early |
 | Formatting | clang-format (`.clang-format`) | Consistent diffs |
 | Python | venv + pip (dashboard and analysis only) | Avoid conda/GDAL conflicts |
+| Landsat search and access | `pystac-client` 0.9.1 (Apache-2.0), `planetary-computer` 1.0.0 (MIT), in `.venv` | Search the STAC catalog and sign file URLs without an account; system GDAL reads the rasters |
 
 ## Consequences
 
